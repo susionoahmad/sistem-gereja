@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* DARK MODE (Default - Zinc Palette) */
+    --color-white: 255 255 255;
+    --color-black: 0 0 0;
+    --color-surface-50: 250 250 250;
+    --color-surface-100: 244 244 245;
+    --color-surface-200: 228 228 231;
+    --color-surface-300: 212 212 216;
+    --color-surface-400: 161 161 170;
+    --color-surface-500: 113 113 122;
+    --color-surface-600: 82 82 91;
+    --color-surface-700: 63 63 70;
+    --color-surface-800: 39 39 42;
+    --color-surface-900: 24 24 27;
+    --color-surface-950: 9 9 11;
+  }
+
+  html.light {
+    /* LIGHT MODE (Flipped Palette) */
+    --color-white: 15 23 42; /* dark slate for text */
+    --color-black: 255 255 255;
+    
+    /* We map surface-950 to be the lightest background, etc. */
+    --color-surface-950: 248 250 252; /* slate-50 */
+    --color-surface-900: 255 255 255; /* white */
+    --color-surface-800: 241 245 249; /* slate-100 */
+    --color-surface-700: 226 232 240; /* slate-200 */
+    --color-surface-600: 203 213 225; /* slate-300 */
+    --color-surface-500: 148 163 184; /* slate-400 */
+    --color-surface-400: 100 116 139; /* slate-500 */
+    --color-surface-300: 71 85 105;   /* slate-600 */
+    --color-surface-200: 51 65 85;    /* slate-700 */
+    --color-surface-100: 30 41 59;    /* slate-800 */
+    --color-surface-50: 2 6 23;       /* slate-950 */
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-surface-950 text-surface-200 font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-surface-50;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface-900/50 backdrop-blur-xl border border-surface-800/50 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-primary-600 hover:bg-primary-500 text-[#ffffff] rounded-lg font-medium transition-all duration-200 active:scale-95 shadow-lg shadow-primary-900/20;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-surface-800 hover:bg-surface-700 text-surface-100 rounded-lg font-medium transition-all duration-200 active:scale-95 border border-surface-700/50;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2 bg-surface-900 border border-surface-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all text-surface-100;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all duration-200 text-surface-400 hover:bg-surface-800 hover:text-surface-100;
+  }
+
+  .sidebar-link.active {
+    @apply bg-primary-600/10 text-primary-400 border border-primary-500/20;
+  }
+
+  .card {
+    @apply glass-panel p-6 hover:border-surface-700 transition-all duration-300;
+  }
+
+  .badge {
+    @apply px-2 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider;
+  }
+
+  .badge-primary { @apply bg-primary-900/50 text-primary-400 border border-primary-500/30; }
+  .badge-success { @apply bg-emerald-900/50 text-emerald-400 border border-emerald-500/30; }
+  .badge-warning { @apply bg-amber-900/50 text-amber-400 border border-amber-500/30; }
+  .badge-error { @apply bg-rose-900/50 text-rose-400 border border-rose-500/30; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-surface-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-800 rounded-full hover:bg-surface-700;
+}
+
+/* Transitions */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+/* Global Print Styles - Ultra Robust */
+@media print {
+  /* 1. Hide UI elements */
+  aside, header, nav, .print-hidden, .btn-primary, .btn-secondary, button, .sidebar-link {
+    display: none !important;
+  }
+
+  /* 2. Reset Layout and Animations */
+  * {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+  }
+
+  body, #app, .min-h-screen, .flex, .flex-col, .flex-1, main {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    position: static !important;
+  }
+
+  /* 3. Text and Color visibility */
+  [class*="text-"] {
+    color: black !important;
+  }
+  
+  [class*="bg-"] {
+    background-color: transparent !important;
+  }
+
+  .card {
+    border: 1px solid #000 !important;
+    background: white !important;
+    color: black !important;
+    margin-bottom: 30px !important;
+    break-inside: avoid;
+    display: block !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    padding: 0 !important; /* Let content handle padding */
+  }
+
+  .card > * {
+    padding: 0 !important;
+  }
+
+  /* Make tables look formal */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+  th, td {
+    border: 1px solid #ddd !important;
+    padding: 8px !important;
+    color: black !important;
+  }
+  th {
+    background-color: #f8f9fa !important;
+  }
+
+  /* Remove scrollbars */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-white, .text-surface-100, .text-surface-200 { color: black !important; }
+  .text-primary-400, .text-emerald-400, .text-rose-400 { color: black !important; font-weight: bold !important; }
+  
+  canvas {
+    max-width: 100% !important;
+    height: 300px !important; /* Set a fixed height for print consistency */
+    margin: 20px 0 !important;
+  }
+
+  /* 5. Grid layouts to vertical stacks */
+  .grid {
+    display: block !important;
+  }
+  .grid > * {
+    width: 100% !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* 6. Page setup */
+  @page {
+    size: A4;
+    margin: 0mm !important;
+  }
+}
+
+/* EMERGENCY PRINT OVERRIDE */
+@media print {
+  /* Hide sidebar and topbar absolutely */
+  aside, 
+  header, 
+  nav, 
+  [role="navigation"],
+  .print-hidden,
+  .print\:hidden {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Reset main container padding */
+  main, .flex-1 {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  /* Ensure the report content is the only thing visible */
+  .min-h-screen {
+    background: white !important;
+    color: black !important;
+  }
+}
